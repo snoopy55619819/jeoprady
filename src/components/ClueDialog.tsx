@@ -29,6 +29,12 @@ function useKeys(handler: (e: KeyboardEvent) => void) {
   }, [ref]);
 }
 
+function promptSize(clue: Clue) {
+  if (clue.media) return "text-2xl sm:text-3xl";
+  if ([...clue.prompt].length <= 12) return "text-6xl leading-tight tracking-wide sm:text-8xl";
+  return "text-3xl leading-tight sm:text-5xl";
+}
+
 function isActivate(e: KeyboardEvent) {
   return (e.key === " " || e.key === "Enter") && !within(e.target, INTERACTIVE);
 }
@@ -164,7 +170,7 @@ function ClueBody({ active, clue }: { active: ActiveClue; clue: Clue }) {
       <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 px-5 py-4 text-center sm:px-10">
         {clue.prompt && (
           <p
-            className={`max-w-5xl font-semibold text-balance text-ink uppercase ${clue.media ? "text-2xl sm:text-3xl" : "text-3xl leading-tight sm:text-5xl"}`}
+            className={`max-w-5xl font-semibold text-balance text-ink uppercase ${promptSize(clue)}`}
           >
             {clue.prompt}
           </p>
