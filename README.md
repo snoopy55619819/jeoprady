@@ -28,6 +28,15 @@ Run `database_setup.sql` once in the Supabase SQL editor to create the `games` t
 npm run dev
 ```
 
+## Keeping Supabase awake
+
+Supabase pauses free projects after about a week without database activity.
+`netlify/functions/supabase-keep-alive.mts` is a Netlify scheduled function that reads one row from
+`games` once a day so the project stays active. It uses the same `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` environment variables as the build, so in Netlify they must be available to
+Functions as well as Builds (the default "All scopes" covers both). Its runs show under
+Logs > Functions > supabase-keep-alive.
+
 ## Hosting shortcuts
 
 During a clue: `Space` reveals the answer, `1`-`5` marks a player right, `Shift` + `1`-`5` marks them
