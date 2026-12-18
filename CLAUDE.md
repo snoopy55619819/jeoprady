@@ -8,6 +8,8 @@ Vite + Tailwind v4 + Zustand, games stored in Supabase.
 - `npm install`, then `npm run dev`. Needs `.env` with `VITE_SUPABASE_URL` and
   `VITE_SUPABASE_ANON_KEY` (the Supabase publishable key works). `.env` is git-ignored.
 - `npm test` (vitest, game logic), `npm run lint`, `npm run build` (runs `tsc -b`).
+- Deployed on Netlify (https://custom-jeopardy.netlify.app/) with no `netlify.toml`; functions use
+  the default `netlify/functions` folder.
 - Package manager is npm (`package-lock.json`); the project moved off Bun.
 
 ## Layout
@@ -20,6 +22,8 @@ Vite + Tailwind v4 + Zustand, games stored in Supabase.
 - `src/theme/`: winter effects (snow, lights, hat, snow caps). Theme colors are CSS variables in
   `src/index.css` under `[data-theme=...]` on `<html>`.
 - `src/ui/`: small shared primitives (Button, Dialog, Field, Icon, ConfirmDialog).
+- `netlify/functions/supabase-keep-alive.mts`: daily Netlify scheduled function that queries Supabase
+  so the free project is not paused for inactivity. Type-checked by `tsconfig.netlify.json`.
 
 ## Data
 
