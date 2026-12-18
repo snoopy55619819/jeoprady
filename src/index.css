@@ -1,151 +1,284 @@
+@import "@fontsource/anton";
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
 
-/* Global styles */
-body {
-  background-color: #1e3a8a; /* blue-900 */
-  font-family: ui-sans-serif, system-ui, sans-serif;
-  margin: 0;
-  padding: 0;
-  min-width: 320px;
-  min-height: 100vh;
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Anton", "Impact", ui-sans-serif, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-tile: var(--tile);
+  --color-tile-hover: var(--tile-hover);
+  --color-tile-used: var(--tile-used);
+  --color-tile-ink: var(--tile-ink);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-festive: var(--festive);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
 }
 
-/* Ant Design Modal customizations for Jeopardy theme */
-.jeopardy-modal .ant-modal-content {
-  background-color: #1e40af !important;
-  border: 4px solid #fbbf24 !important;
-  border-radius: 12px !important;
+:root,
+[data-theme="classic"] {
+  --bg: #050a3c;
+  --bg-top: #0a1466;
+  --glow: rgba(70, 110, 255, 0.25);
+  --surface: #0b158a;
+  --raised: #1325b0;
+  --line: rgba(255, 204, 0, 0.55);
+  --tile: #0b1ac4;
+  --tile-top: #1830e0;
+  --tile-hover: #2340ff;
+  --tile-used: #070e5c;
+  --tile-ink: #ffcc33;
+  --ink: #ffffff;
+  --muted: rgba(220, 228, 255, 0.72);
+  --accent: #ffcc33;
+  --accent-ink: #0a0f4a;
+  --festive: #ffcc33;
+  --good: #22c55e;
+  --bad: #ef4444;
+  --tile-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.25), 0 2px 0 rgba(0, 0, 0, 0.4);
+  --frost: none;
+  color-scheme: dark;
 }
 
-.jeopardy-modal .ant-modal-header {
-  background-color: #1e40af !important;
-  border-bottom: none !important;
+[data-theme="winter"] {
+  --bg: #071226;
+  --bg-top: #12305a;
+  --glow: rgba(140, 200, 255, 0.22);
+  --surface: rgba(20, 48, 92, 0.78);
+  --raised: rgba(34, 72, 128, 0.85);
+  --line: rgba(200, 232, 255, 0.35);
+  --tile: #17407a;
+  --tile-top: #2a63a8;
+  --tile-hover: #3577c4;
+  --tile-used: rgba(10, 26, 52, 0.75);
+  --tile-ink: #ffe08a;
+  --ink: #f4f9ff;
+  --muted: rgba(208, 228, 250, 0.75);
+  --accent: #ffd166;
+  --accent-ink: #2a1600;
+  --festive: #e63946;
+  --good: #2fbf71;
+  --bad: #ff5a5f;
+  --tile-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -6px 0 rgba(0, 0, 0, 0.2), 0 6px 18px rgba(0, 10, 30, 0.45);
+  --frost: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 40%);
+  color-scheme: dark;
 }
 
-.jeopardy-modal .ant-modal-footer {
-  background-color: #1e40af !important;
-  border-top: none !important;
-  text-align: center !important;
+@layer base {
+  html {
+    font-size: clamp(16px, 0.55vw + 9px, 22px);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 50% -10%, var(--glow), transparent 70%),
+      linear-gradient(180deg, var(--bg-top), var(--bg) 60%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
-/* Custom scrollbar for modal content */
-.jeopardy-modal .ant-modal-body::-webkit-scrollbar {
+@layer components {
+  .tile {
+    background: var(--frost), linear-gradient(180deg, var(--tile-top), var(--tile));
+    box-shadow: var(--tile-shadow);
+  }
+
+  button.tile:not(:disabled):hover {
+    background: var(--frost), linear-gradient(180deg, var(--tile-hover), var(--tile-top));
+  }
+
+  .tile-ink {
+    color: var(--tile-ink);
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes score-bump {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.18);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes double-zoom {
+    0% {
+      opacity: 0;
+      transform: scale(0.2) rotate(-8deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.08) rotate(2deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0);
+    }
+  }
+
+  .animate-pop-in {
+    animation: pop-in 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 200ms ease-out both;
+  }
+
+  .animate-rise {
+    animation: rise 380ms ease-out backwards;
+  }
+
+  .animate-score-bump {
+    animation: score-bump 420ms ease-out;
+  }
+
+  .animate-double {
+    animation: double-zoom 700ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+.winter-bulb {
+  position: absolute;
+  top: 11px;
+  left: 50%;
   width: 8px;
+  height: 12px;
+  border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba(255, 255, 255, 0.85),
+    var(--bulb) 45%,
+    color-mix(in srgb, var(--bulb) 70%, #000) 100%
+  );
+  box-shadow: 0 0 6px 1px color-mix(in srgb, var(--bulb) 70%, transparent);
+  transform: translateX(-50%) rotate(var(--tilt));
+  transform-origin: 50% 0;
 }
 
-.jeopardy-modal .ant-modal-body::-webkit-scrollbar-track {
-  background: #1e40af;
+.winter-bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 5px;
+  height: 4px;
+  border-radius: 1px;
+  background: #2c3b33;
+  transform: translateX(-50%);
 }
 
-.jeopardy-modal .ant-modal-body::-webkit-scrollbar-thumb {
-  background: #fbbf24;
-  border-radius: 4px;
+.winter-bulb::after {
+  content: "";
+  position: absolute;
+  inset: -9px -10px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--bulb) 55%, transparent), transparent);
+  opacity: 0.55;
 }
 
-.jeopardy-modal .ant-modal-body::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
+.winter-lights[data-animate] .winter-bulb {
+  animation: bulb-twinkle var(--dur) ease-in-out var(--delay) infinite;
 }
 
-/* Ant Design Typography customizations */
-.ant-typography h1,
-.ant-typography h2,
-.ant-typography h3,
-.ant-typography h4,
-.ant-typography h5,
-.ant-typography h6 {
-  color: inherit !important;
-  margin-top: 0 !important;
+.winter-lights[data-animate] .winter-bulb::after {
+  animation: bulb-glow var(--dur) ease-in-out var(--delay) infinite;
 }
 
-/* Custom Jeopardy styling */
-.game-selector .ant-select-selector {
-  background-color: #2563eb !important;
-  border: 2px solid #fbbf24 !important;
-  color: #fbbf24 !important;
-  border-radius: 8px !important;
+@keyframes bulb-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
 }
 
-.game-selector .ant-select-selection-item {
-  color: #fbbf24 !important;
-}
-
-.game-selector .ant-select-selection-placeholder {
-  color: #fbbf24 !important;
-  opacity: 0.8;
-}
-
-.compact-game-selector .ant-select-selector {
-  background-color: #2563eb !important;
-  border: 2px solid #fbbf24 !important;
-  color: #fbbf24 !important;
-  border-radius: 8px !important;
-}
-
-.compact-game-selector .ant-select-selection-item {
-  color: #fbbf24 !important;
-}
-
-.compact-game-selector .ant-select-selection-placeholder {
-  color: #fbbf24 !important;
-  opacity: 0.8;
-}
-
-.player-name-input .ant-input {
-  background-color: #2563eb !important;
-  border: 2px solid #fbbf24 !important;
-  color: #fbbf24 !important;
-  border-radius: 8px !important;
-}
-
-.player-name-input .ant-input::placeholder {
-  color: #fbbf24 !important;
-  opacity: 0.7;
-}
-
-/* Ant Design dropdown styling */
-.ant-select-dropdown {
-  background-color: #2563eb !important;
-  border: 1px solid #fbbf24 !important;
-  border-radius: 8px !important;
-}
-
-.ant-select-item {
-  color: #fbbf24 !important;
-}
-
-.ant-select-item:hover {
-  background-color: #1e40af !important;
-}
-
-.ant-select-item-option-selected {
-  background-color: #1e40af !important;
-  color: #fbbf24 !important;
-}
-
-/* Card styling improvements - Remove shadows and fix corners */
-.ant-card {
-  border-radius: 12px !important;
-  box-shadow: none !important;
-}
-
-.ant-card .ant-card-body {
-  border-radius: 8px !important;
-}
-
-/* Button styling improvements */
-.ant-btn {
-  border-radius: 8px !important;
-  box-shadow: none !important;
-}
-
-.ant-btn:hover {
-  box-shadow: none !important;
-}
-
-/* Remove shadows from all components */
-.ant-modal,
-.ant-select-dropdown,
-.ant-input,
-.ant-alert {
-  box-shadow: none !important;
+@keyframes bulb-glow {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.15;
+  }
 }
