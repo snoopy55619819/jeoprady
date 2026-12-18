@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 type FaviconFrame = {
   src: string;
-  delay: number; // in milliseconds
+  delay: number;
 };
 
 const frames: FaviconFrame[] = [
@@ -12,14 +12,12 @@ const frames: FaviconFrame[] = [
   { src: "/favicon-frames/frame_3_delay-2s.png", delay: 2000 },
 ];
 
-export default function useAnimatedFavicon(): void {
+export function useAnimatedFavicon(): void {
   useEffect(() => {
     let index = 0;
     let timeoutId: number;
 
-    const link: HTMLLinkElement =
-      document.querySelector("link[rel~='icon']") ||
-      document.createElement("link");
+    const link: HTMLLinkElement = document.querySelector("link[rel~='icon']") || document.createElement("link");
     link.rel = "icon";
     link.type = "image/png";
     document.head.appendChild(link);

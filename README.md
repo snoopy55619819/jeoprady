@@ -1,54 +1,34 @@
-# React + TypeScript + Vite
+# Jeopardy
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A Jeopardy-style party game for game nights with friends. One person hosts on a TV or laptop.
 
-Currently, two official plugins are available:
+- 1 to 5 players, two board rounds and Final Jeopardy with wagers
+- Text, image, video, audio and YouTube clues, plus double-points clues
+- Friendly scoring by default, with an optional "wrong answers lose points" switch
+- Undo, manual score fixes, keyboard shortcuts, and the game survives a page refresh
+- Build and edit games in the app (or paste them in as JSON), saved to Supabase
+- Winter and classic themes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Setup
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Create `.env` with your Supabase project's URL and publishable (anon) key:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
 ```
+VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+VITE_SUPABASE_ANON_KEY=<key>
+```
+
+Run `database_setup.sql` once in the Supabase SQL editor to create the `games` table.
+
+```bash
+npm run dev
+```
+
+## Hosting shortcuts
+
+During a clue: `Space` reveals the answer, `1`-`5` marks a player right, `Shift` + `1`-`5` marks them
+wrong, `Esc` goes back to the board.

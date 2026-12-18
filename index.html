@@ -1,10 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/gif" href="poggies-poggieshands.gif" />
+    <link rel="icon" type="image/png" href="/favicon-frames/frame_0_delay-1s.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jeopardy</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          JSON.parse(localStorage.getItem("jeopardy-prefs") || "{}").state?.theme || "winter";
+      } catch {
+        document.documentElement.dataset.theme = "winter";
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
